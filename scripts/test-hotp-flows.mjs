@@ -19,7 +19,6 @@ const bundle = await build({
 });
 const otp = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString("base64")}`);
 const secret = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
-// RFC 4226 Appendix D: https://www.rfc-editor.org/rfc/rfc4226#appendix-D
 const vectors = ["755224", "287082", "359152", "969429", "338314", "254676", "287922", "162583", "399871", "520489"];
 for (let counter = 0; counter < vectors.length; counter += 1) {
   assert.equal(await otp.generateHotp(secret, counter), vectors[counter]);

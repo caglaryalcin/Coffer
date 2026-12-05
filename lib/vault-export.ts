@@ -1,6 +1,5 @@
 import { unlockVaultHeader, VaultCryptoError, type EncryptedVaultHeader } from "./vault-crypto";
 
-/** Authorizes one export and lets the caller recheck the session before download. */
 export async function authorizeVaultExport(
   password: string,
   header: EncryptedVaultHeader,

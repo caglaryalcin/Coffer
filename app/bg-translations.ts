@@ -1,4 +1,3 @@
-// Bulgarian interface translations. Keys match the English source text.
 export const bg: Record<string, string> = {
   "Account recovery": "Възстановяване на акаунт",
   "Account recovery is not set up": "Възстановяването на акаунта не е настроено",

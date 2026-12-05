@@ -10,8 +10,6 @@ import {
 } from "./vault-crypto";
 
 const DATABASE_NAME = "coffer-vault-resume";
-// Version 2 deliberately clears the v1 store, whose records could contain
-// directly usable structured-cloned CryptoKeys from pre-release builds.
 const DATABASE_VERSION = 2;
 const STORE_NAME = "runtime-sessions";
 const SESSION_CAPABILITY_KEY = "coffer:vault-resume:capability:v2";
@@ -67,7 +65,6 @@ export interface VaultResumeMetadata {
   readonly vaultId: string;
   readonly createdAt: number;
   readonly lastActivityAt: number;
-  /** Compatibility alias for the hard absolute deadline. */
   readonly expiresAt: number;
   readonly absoluteExpiresAt: number;
   readonly persistence: VaultResumePersistence;
@@ -452,7 +449,6 @@ function writeCapability(
     try {
       removeCapability(storage, persistence);
     } catch {
-      // The caller still receives no usable resume session.
     }
     throw new VaultResumeError(
       persistence === "remembered"
@@ -565,7 +561,6 @@ export function touchVaultResumeSession(
     try {
       clearCapabilitiesAndReturnTokens();
     } catch {
-      // Failing closed means no activity timestamp is accepted.
     }
     return false;
   }
@@ -587,7 +582,6 @@ function requestResult<T>(
       try {
         transaction.abort();
       } catch {
-        // A transaction that completed at the timeout boundary cannot be aborted.
       }
       finish(() => reject(new VaultResumeError("IndexedDB request timed out.")));
     }, OPERATION_TIMEOUT_MS);
@@ -615,7 +609,6 @@ function transactionComplete(transaction: IDBTransaction): Promise<void> {
       try {
         transaction.abort();
       } catch {
-        // A transaction that completed at the timeout boundary cannot be aborted.
       }
       finish(() => reject(new VaultResumeError("IndexedDB transaction timed out.")));
     }, OPERATION_TIMEOUT_MS);
@@ -708,7 +701,6 @@ async function sweepInvalidOrExpiredRecords(
       try {
         transaction.abort();
       } catch {
-        // The transaction may have completed at the timeout boundary.
       }
       finish(() => reject(new VaultResumeError("Resume record cleanup timed out.")));
     }, OPERATION_TIMEOUT_MS);
@@ -842,7 +834,6 @@ export async function saveVaultResumeSession(
       clearRememberedHint();
       await deleteStoredRecord(record.tabToken);
     } catch {
-      // The missing session capability keeps any leftover ciphertext unusable.
     }
     throw new VaultResumeError("The unlocked vault session could not be saved.", {
       cause: error,
@@ -891,7 +882,6 @@ export async function readVaultResumeSession(
       clearCapabilitiesAndReturnTokens(capability.tabToken);
       await deleteStoredRecord(capability.tabToken);
     } catch {
-      // The caller receives no usable runtime even if ciphertext cleanup fails.
     }
     throw new VaultResumeError("The unlocked vault session could not be restored.", {
       cause: error,
@@ -899,7 +889,6 @@ export async function readVaultResumeSession(
   }
 }
 
-/** Compatibility wrapper. Activity updates are synchronous and never write IDB. */
 export async function refreshVaultResumeSession(
   expectedVaultId: string,
 ): Promise<VaultResumeMetadata | null> {
@@ -913,7 +902,6 @@ export async function clearVaultResumeSession(): Promise<void> {
   let tabTokens: string[];
   let legacyToken: string | null;
   try {
-    // This synchronous removal happens before the function's first await.
     tabTokens = clearCapabilitiesAndReturnTokens();
     legacyToken = clearLegacyToken();
   } catch (error) {

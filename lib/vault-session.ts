@@ -13,11 +13,6 @@ export type VaultSessionTransition = Readonly<{
   phase: VaultSessionPhase;
 }>;
 
-/**
- * Starts a new, exclusive session transition. The monotonically increasing
- * epoch lets late async work prove that it still owns the transition before it
- * publishes or clears live key material.
- */
 export function beginVaultSessionTransition(
   current: VaultSessionTransition,
   phase: VaultSessionPhase,
@@ -29,10 +24,6 @@ export function beginVaultSessionTransition(
   return { epoch, phase };
 }
 
-/**
- * Completes a transition only for its current owner. A null result means that
- * newer work superseded this completion and its caller must not publish state.
- */
 export function completeVaultSessionTransition(
   current: VaultSessionTransition,
   ownerEpoch: number,
@@ -59,10 +50,6 @@ export type VaultMutationState = {
   conflictPresent: boolean;
 };
 
-/**
- * Mutation access is derived from the live vault session rather than a second
- * boolean that can get out of sync with unlock and conflict recovery.
- */
 export function vaultMutationBlockReason(
   state: VaultMutationState,
 ): VaultMutationBlockReason | null {
@@ -86,11 +73,6 @@ export type HiddenLockTransition = {
   shouldLock: boolean;
 };
 
-/**
- * A freshly unlocked session is allowed to become visible before the optional
- * hidden-tab rule is armed. This avoids immediately locking when browser tools
- * briefly report the document as hidden during the unlock transition.
- */
 export function hiddenLockTransition(
   armed: boolean,
   hidden: boolean,
@@ -102,10 +84,6 @@ export function hiddenLockTransition(
   };
 }
 
-/**
- * A failed save is a conflict only when the server actually moved to another
- * revision. Re-authenticating against the same revision must remain retryable.
- */
 export function classifyVaultSaveRecovery(
   expectedRevision: number,
   pendingPayload: VaultPayloadCipher,

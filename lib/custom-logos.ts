@@ -2,7 +2,6 @@ import type { VaultAccount } from "./vault-model";
 
 export type SavedCustomLogo = { dataUrl: string; label: string };
 
-/** Include archived cards, but show each stored image only once. */
 export function savedCustomLogos(accounts: readonly VaultAccount[]): SavedCustomLogo[] {
   const logos = new Map<string, SavedCustomLogo>();
   for (const account of accounts) {

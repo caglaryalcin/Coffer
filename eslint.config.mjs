@@ -24,6 +24,9 @@ const eslintConfig = defineConfig([
   jsxA11y.flatConfigs.recommended,
   next.configs["core-web-vitals"],
   {
+    rules: {
+      "no-empty": ["error", { allowEmptyCatch: true }],
+    },
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -35,6 +38,12 @@ const eslintConfig = defineConfig([
       react: {
         version: "detect",
       },
+    },
+  },
+  {
+    files: ["app/ProfileMenu.tsx", "app/ServiceLogo.tsx", "app/SettingsCenter.tsx"],
+    rules: {
+      "@next/next/no-img-element": "off",
     },
   },
 ]);

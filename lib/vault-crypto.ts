@@ -130,11 +130,6 @@ export interface RecoveredVaultPassword {
   readonly recoveryProof: string;
 }
 
-/**
- * Runtime key handles are non-extractable and remain in browser memory only.
- * Same-tab resume persists only an AES-GCM ciphertext envelope; it never clones
- * these handles or writes the raw Vault Key/authentication-key bundle to storage.
- */
 export interface VaultRuntime {
   readonly vaultKey: CryptoKey;
   readonly authKey: CryptoKey;
@@ -153,10 +148,6 @@ export interface VaultResumeKeyEnvelope {
   readonly tagLength: 128;
 }
 
-/**
- * Transient handoff consumed by the browser resume store. The envelope contains
- * only authenticated ciphertext; the capability is never written to IndexedDB.
- */
 export interface VaultResumeSealingMaterial {
   readonly envelope: VaultResumeKeyEnvelope;
   readonly wrappingSecret: string;
@@ -165,7 +156,6 @@ export interface VaultResumeSealingMaterial {
 const VAULT_RESUME_MATERIALS = new WeakMap<VaultRuntime, VaultResumeSealingMaterial>();
 
 export interface CreateEncryptedVaultOptions {
-  /** Overrides are primarily useful for constrained clients and fast tests. */
   kdf?: Partial<VaultKdfOptions>;
   resumeTtlMs?: number;
 }
@@ -844,7 +834,6 @@ async function hmacContext(key: CryptoKey, context: string): Promise<Uint8Array>
   return new Uint8Array(signature);
 }
 
-/** A local wrong-password check. This value is public and is not an API credential. */
 export async function passwordVerifier(authKey: CryptoKey): Promise<string> {
   const signature = await hmacContext(authKey, PASSWORD_VERIFIER_CONTEXT);
   try {
@@ -854,10 +843,6 @@ export async function passwordVerifier(authKey: CryptoKey): Promise<string> {
   }
 }
 
-/**
- * Deterministic bearer proof for TLS-protected API authentication. The server
- * should persist only SHA-256(proof), never this proof or the auth key itself.
- */
 export async function createAuthProof(authKey: CryptoKey): Promise<string> {
   const signature = await hmacContext(authKey, API_AUTH_PROOF_CONTEXT);
   try {
@@ -1294,10 +1279,6 @@ async function unwrapVaultKeyMaterial(
   }
 }
 
-/**
- * Unlocks only the small public header. Use this before API authentication;
- * fetch the encrypted payload only after authenticating with createAuthProof().
- */
 export async function unlockVaultHeader(
   password: string,
   header: EncryptedVaultHeader,
@@ -1321,11 +1302,6 @@ export async function unlockVaultHeader(
   }
 }
 
-/**
- * Verifies the current password, then re-wraps the existing vault key with a
- * fresh salt and IV derived from the next password. The encrypted payload and
- * stable vault identity do not change.
- */
 export async function rotateVaultPassword(
   currentPassword: string,
   nextPassword: string,
@@ -1346,8 +1322,6 @@ export async function rotateVaultPassword(
   let wrappedKey: Uint8Array | undefined;
 
   try {
-    // The imported HMAC handle is sufficient for the current API proof. Keep
-    // the raw current authentication key alive no longer than necessary.
     current.rawAuthKey.fill(0);
     const kdfOptions = resolveKdfOptions({
       memoryKiB: header.kdf.memoryKiB,
@@ -1433,11 +1407,6 @@ export async function rotateVaultPassword(
   }
 }
 
-/**
- * Creates a printable, high-entropy recovery key and a server-storable envelope
- * that wraps the existing vault key. The recovery key itself never leaves the
- * browser; the server receives only a proof and encrypted key material.
- */
 export async function createVaultRecovery(
   currentPassword: string,
   header: EncryptedVaultHeader,
@@ -1572,7 +1541,6 @@ async function wrapRecoveredVaultKey(
   }
 }
 
-/** Uses a recovery key to re-wrap the unchanged vault key with a new password. */
 export async function recoverVaultPassword(
   recoveryKey: string,
   nextPassword: string,

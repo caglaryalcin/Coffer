@@ -14,12 +14,9 @@ const EXTENSION_API_METHODS = new Map([
 ]);
 const EXTENSION_BRAND_ASSET = /^\/brands\/[a-z0-9][a-z0-9_.-]{0,128}\.svg$/u;
 
-// Keep this aligned with lib/server/extension-origin.ts. The dev shim only
-// bypasses Vinext; the API still performs its own canonical origin validation.
 const EXTENSION_ORIGIN_PATTERN = /^(?:moz|chrome)-extension:\/\/[A-Za-z0-9-]+$/u;
 
 function setForwardedHost(request: IncomingMessage, hostname: string) {
-  // Vinext's Connect and RSC guards read different header representations.
   request.headers["x-forwarded-host"] = hostname;
 
   for (let index = request.rawHeaders.length - 2; index >= 0; index -= 2) {
@@ -63,18 +60,13 @@ function allowBrowserExtensionDevOrigins(): Plugin {
 }
 
 export default defineConfig(async () => {
-  // Keep Wrangler and Miniflare state project-local. These are non-secret tool
-  // settings; application environment belongs in ignored `.env*` files.
   process.env.WRANGLER_WRITE_LOGS ??= "false";
   process.env.WRANGLER_LOG_PATH ??= ".wrangler/logs";
   process.env.MINIFLARE_REGISTRY_PATH ??= ".wrangler/registry";
 
   const plugins = [allowBrowserExtensionDevOrigins(), vinext()];
 
-  // Hosted builds use the Cloudflare adapter; standalone builds use the
-  // Node.js runtime emitted by vinext for Docker.
   if (process.env.COFFER_LOCAL_STANDALONE !== "1") {
-    // Wrangler snapshots its log path while the Cloudflare plugin is imported.
     const { cloudflare } = await import("@cloudflare/vite-plugin");
     plugins.push(cloudflare({
       viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },

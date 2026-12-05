@@ -113,7 +113,7 @@ export default function ProfileMenu({
       >
         <span className={`avatar${profile.avatarDataUrl ? " has-photo" : ""}`}>
           {profile.avatarDataUrl
-            ? <img src={profile.avatarDataUrl} alt="" /> // eslint-disable-line @next/next/no-img-element -- encrypted data URLs cannot use the image optimizer
+            ? <img src={profile.avatarDataUrl} alt="" />
             : profileInitials(profile.name)}
         </span>
         <span className="profile-copy" data-i18n-ignore>

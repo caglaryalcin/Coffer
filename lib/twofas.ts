@@ -360,7 +360,6 @@ function parseService(
   const otpType = (tokenType?.toLowerCase() ?? linked?.otpType ?? (link?.toLowerCase().startsWith("otpauth://hotp/") ? "hotp" : "totp")) as OtpType;
   if ((otpType as string) === "steam") throw new Error("Steam accounts are not supported");
   if (!["totp", "hotp"].includes(otpType)) throw new Error("OTP type is not supported");
-  // An incidental counter on a TOTP record never changes its token type.
   const settings = validateOtpSettings({
     secret, otpType, counter: otpType === "hotp" ? (entry.otp.counter ?? linked?.counter) as number : 0,
     algorithm: parseAlgorithm(entry.otp.algorithm),
@@ -372,9 +371,6 @@ function parseService(
   const account = optionalText(entry.otp.account, `${field}.otp.account`, MAX_IDENTITY_CHARACTERS);
   const label = optionalText(entry.otp.label, `${field}.otp.label`, MAX_IDENTITY_CHARACTERS);
   const identityFromLabel = label?.includes(":") ? label.slice(label.indexOf(":") + 1).trim() : label;
-  // Both official apps permit account and label to be null. Coffer needs a
-  // display identity, so retain the service name rather than dropping an
-  // otherwise valid token from the import review.
   const identity = account ?? identityFromLabel ?? fallbackService;
 
   let group = "Imported";
@@ -419,7 +415,6 @@ function servicesToImportBatch(
   return { source: "2FAS", items };
 }
 
-/** Parses an unencrypted or password-protected 2FAS schema v1-v4 backup. */
 export async function parseTwoFasBackup(input: string, password?: string): Promise<ImportBatch> {
   const envelope = validateEnvelope(inputToJson(input));
   const groups = parseGroups(envelope.groups);
@@ -555,7 +550,6 @@ async function encryptValue(plaintext: Uint8Array, key: CryptoKey, iv: Uint8Arra
   );
 }
 
-/** Creates a password-protected 2FAS schema v4 backup containing representable OTP accounts. */
 export async function createTwoFasBackup(accounts: readonly CofferAccount[], password: string): Promise<string> {
   if (!Array.isArray(accounts)) throw new Error("accounts must be an array");
   if (accounts.length > MAX_ACCOUNTS) throw new Error("A 2FAS backup cannot contain more than 1,000 accounts");

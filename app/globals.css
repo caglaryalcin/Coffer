@@ -390,7 +390,6 @@ h1 { margin: 0; font-size: clamp(34px, 4vw, 53px); line-height: .98; letter-spac
 }
 .service-meta .overflowing-identity.is-overflowing .overflowing-identity-track {
   animation-name: account-identity-pan;
-  /* Keep the existing travel duration without any endpoint pauses or easing. */
   animation-duration: calc(var(--identity-overflow-duration) * .7);
   animation-timing-function: linear;
 }
@@ -460,7 +459,6 @@ h1 { margin: 0; font-size: clamp(34px, 4vw, 53px); line-height: .98; letter-spac
 .account-grid[data-card-view="grid"] .countdown { width: 32px; height: 32px; }
 .account-grid[data-card-view="grid"] .countdown span { font-size: 12px; }
 
-/* Account selection and bulk grouping */
 .bulk-group-launch { display: flex; justify-content: flex-end; margin: 0 0 14px; }
 .bulk-select-trigger, .bulk-secondary-action, .bulk-move-trigger, .bulk-done-action, .bulk-danger-action, .bulk-existing-group button, .bulk-new-group button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; font-size: var(--type-ui); font-weight: 680; cursor: pointer; }
 .bulk-select-trigger { gap: 9px; padding: 0 14px; border: 1px solid #d5d7cf; background: var(--surface); color: #50564c; }
@@ -947,7 +945,6 @@ h1 { margin: 0; font-size: clamp(34px, 4vw, 53px); line-height: .98; letter-spac
 .replace-confirm button:last-child { border-color: #ad5a45; background: #ad5a45; color: white; }
 .visually-hidden, .sr-status { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
 
-/* Readable interface scale */
 .auth-screen { min-height: 100vh; position: relative; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .auth-screen::before, .auth-screen::after { content: ""; position: fixed; z-index: -1; border-radius: 50%; filter: blur(2px); pointer-events: none; }
 .auth-screen::before { width: 440px; height: 440px; right: -140px; top: -180px; background: rgba(216,255,104,.32); }
@@ -1068,7 +1065,6 @@ h1 { margin: 0; font-size: clamp(34px, 4vw, 53px); line-height: .98; letter-spac
 .favorite, .more-button, .account-select-button, .icon-button { min-width: 44px; min-height: 44px; }
 .vault-status button, .empty-state button, .modal-primary, .modal-secondary { min-height: 44px; }
 
-/* Archive */
 .archive-explainer { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 30px 0 18px; padding: 16px 18px; border: 1px solid #d9dec9; border-radius: 16px; background: linear-gradient(135deg, #f0f4e5, #f8f8f3); }
 .archive-explainer-icon { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--theme-accent); border-radius: 13px; background: var(--accent-soft); color: var(--theme-accent); }
 .archive-explainer strong { display: block; font-size: var(--type-body); }
@@ -1086,7 +1082,6 @@ h1 { margin: 0; font-size: clamp(34px, 4vw, 53px); line-height: .98; letter-spac
 .account-menu button.danger:hover, .account-menu button.danger:focus-visible { background: #fff0ec; }
 .restore-button { color: #536b36 !important; font-weight: 720 !important; }
 
-/* QR scanner */
 .qr-panel { padding: 24px 28px 28px; }
 .account-input-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .qr-scanner { display: grid; gap: 16px; }
@@ -1107,7 +1102,6 @@ h1 { margin: 0; font-size: clamp(34px, 4vw, 53px); line-height: .98; letter-spac
 .qr-scanner-fallback { grid-column: 1 / -1; border: 0 !important; background: transparent !important; color: #62685d !important; text-decoration: underline; text-underline-offset: 4px; }
 .qr-scanner > p[role="status"] { margin: 0; color: #666b62; font-size: var(--type-caption); text-align: center; }
 
-/* Settings */
 .settings-center { width: min(1320px, 100%); margin: 0 auto; padding: 44px clamp(28px, 4vw, 58px) 70px; }
 .settings-layout { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) 210px; align-items: start; gap: 24px; margin-top: 0; }
 .settings-stack { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; container: settings-content / inline-size; }
@@ -1246,8 +1240,6 @@ h1 { margin: 0; font-size: clamp(34px, 4vw, 53px); line-height: .98; letter-spac
 .account-delete-actions button[type="submit"] { border-color: #a64f40; background: #a64f40; color: white; }
 .account-delete-actions button:disabled, .account-delete-toggle:disabled { opacity: .48; cursor: not-allowed; }
 
-/* Color themes. Dark is deliberately the no-JavaScript/default canvas so the
-   encrypted-vault bootstrap never flashes a bright page before preferences load. */
 .theme-light {
   --ink: #42473e;
   --paper: #f4f3ee;
@@ -1271,8 +1263,6 @@ h1 { margin: 0; font-size: clamp(34px, 4vw, 53px); line-height: .98; letter-spac
   color-scheme: light;
 }
 
-/* Light mode keeps the warm paper canvas but shares Coffer's soft-red accent
-   system with dark mode. Green remains reserved for genuine success states. */
 .theme-light .sidebar {
   border-right: 1px solid #dedfd7;
   background: #f8f7f3;
@@ -1507,7 +1497,6 @@ h1 { margin: 0; font-size: clamp(34px, 4vw, 53px); line-height: .98; letter-spac
 .theme-light .group-customization-color-option:has(input:focus-visible) { outline-color: var(--theme-accent); }
 .theme-light ::selection { background: var(--selection); color: unset; }
 
-/* Semantic success is intentionally green rather than part of the theme tint. */
 .theme-light .sync-state.saved i { background: #74ad4b; box-shadow: 0 0 0 4px #e1eadb; }
 .theme-light .success-mark,
 .theme-light .toast-check { background: #74ad4b; color: #15200f; }
@@ -2061,8 +2050,6 @@ body.theme-dark { background: #181a1b; color-scheme: dark; }
 .theme-dark ::selection { background: var(--selection); color: unset; }
 .theme-dark * { scrollbar-color: var(--line) var(--surface); }
 
-/* Mouse and keyboard interaction is communicated with a static theme highlight,
-   never by moving, rotating, or scaling the control. */
 :is(
   .sidebar-toggle,
   .nav-item,
@@ -2168,7 +2155,6 @@ body.theme-dark { background: #181a1b; color-scheme: dark; }
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* Keep import/export text at a genuinely readable size. */
 .source-card small, .local-only-note, .local-only-note small, .form-divider, .export-card-head p, .danger-toggle em { font-size: var(--type-micro); }
 .transfer-success p, .review-head p, .review-account small, .danger-toggle small, .plain-options small { font-size: var(--type-caption); }
 .form-error { font-size: var(--type-ui) !important; }
@@ -2179,7 +2165,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @keyframes auth-spin { to { transform: rotate(360deg); } }
 @keyframes sync-pulse { 50% { opacity: .45; transform: scale(.75); } }
 
-/* Use the space inside Settings, including when the sidebar is expanded. */
 @container settings-content (max-width: 620px) {
   .profile-field-grid, .password-change-fields, .oidc-field-grid,
   .smtp-connection-grid, .smtp-field-grid, .account-delete-fields { grid-template-columns: minmax(0, 1fr); }

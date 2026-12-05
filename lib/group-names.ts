@@ -2,7 +2,6 @@ export function normalizeGroupName(value: string) {
   return value.trim().replace(/\s+/gu, " ");
 }
 
-/** Shared identity for group matching, ordering, and branch operations. */
 export function normalizedGroupKey(value: string) {
   return normalizeGroupName(value).normalize("NFKC").toLocaleLowerCase("en");
 }

@@ -7,7 +7,6 @@ export type CuratedServiceBrandMatchRule = {
   title?: string;
 };
 
-/** Canonical overrides shared by the web UI and browser-extension catalog. */
 export const CURATED_SERVICE_BRAND_MATCH_RULES: readonly CuratedServiceBrandMatchRule[] = [
   { id: "atomic", title: "Atomic Mail", aliases: ["atomic mail", "atomicmail"], decorated: true, domains: ["atomicmail.io"] },
   { id: "github", aliases: ["github"], color: "#181717", decorated: true, domains: ["github.com"] },

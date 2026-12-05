@@ -900,7 +900,6 @@ function recoveryPublicBaseUrl(request: Request): string {
         return parsed.origin;
       }
     } catch {
-      // Fall back to the validated request origin below.
     }
   }
   return trustedForwardedOrigin(request) ?? new URL(request.url).origin;

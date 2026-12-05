@@ -29,13 +29,10 @@ ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=3000
 
-# Keep target-platform stages command-free: the portable JS/WASM build is
-# produced once on BUILDPLATFORM, then linked onto each native Node base image.
 COPY --link --from=builder --chown=1000:1000 /runtime-data/ ./data/
 COPY --link --from=builder --chown=1000:1000 /app/dist/standalone/dist ./dist
 COPY --link --from=builder --chown=1000:1000 /app/dist/standalone/node_modules ./node_modules
 COPY --link --from=builder --chown=1000:1000 /app/dist/standalone/server.js /app/dist/standalone/package.json ./
-# Vinext's standalone output omits its React peer dependency.
 COPY --link --from=builder --chown=1000:1000 /app/node_modules/react ./node_modules/react
 COPY --link --from=builder --chown=1000:1000 /app/LICENSE ./
 

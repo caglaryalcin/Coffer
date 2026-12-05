@@ -90,7 +90,6 @@ const extensionServiceBrandBody = JSON.stringify({
 });
 
 const fullServiceBrandBody = JSON.stringify({
-  // Keep the original public response shape for older extension versions.
   brands: publicServiceBrands.map((brand) => ({
     id: brand.id,
     title: brand.title,

@@ -38,12 +38,7 @@ export type BulkLogoPickerProps = {
   selectedCount: number;
   brandOptions: readonly AccountIconOption[];
   customLogos: readonly SavedCustomLogo[];
-  /** Shared platform used to seed suggestions when the search is empty. */
   suggestedService?: string | null;
-  /**
-   * Custom-logo bytes used by accounts outside the current selection. Replaced
-   * selected logos must be excluded so the picker can enforce the vault limit.
-   */
   retainedCustomLogoBytes: number;
   previewAccount?: Pick<VaultAccount, "color" | "letter" | "service"> | null;
   disabled?: boolean;

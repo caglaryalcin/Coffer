@@ -841,7 +841,7 @@ export default function SettingsCenter({
               <div className="profile-photo-control" aria-busy={avatarBusy}>
                 <span className={`profile-photo-preview${profile.avatarDataUrl ? " has-photo" : ""}`} aria-hidden="true">
                   {profile.avatarDataUrl
-                    ? <img src={profile.avatarDataUrl} alt="" /> // eslint-disable-line @next/next/no-img-element -- encrypted data URLs cannot use the image optimizer
+                    ? <img src={profile.avatarDataUrl} alt="" />
                     : <span>{profile.name.trim().charAt(0).toUpperCase() || "C"}</span>}
                 </span>
                 <div className="profile-photo-copy">

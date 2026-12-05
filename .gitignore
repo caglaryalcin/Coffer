@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -10,25 +8,20 @@
 !.yarn/releases
 !.yarn/versions
 
-# next.js
 /.next/
 /.vinext/
 /out/
 
-# misc
 .DS_Store
 *.pem
 
-# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
 .env*
 
-# vercel
 .vercel
 
 /dist/
@@ -36,6 +29,5 @@ yarn-error.log*
 /outputs/
 /work/
 
-# local persistent application data
 /data/
 *.tsbuildinfo

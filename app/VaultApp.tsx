@@ -290,7 +290,6 @@ function writeCurrentSessionView(vaultId: string, view: View): void {
   try {
     window.sessionStorage.setItem(CURRENT_VIEW_SESSION_STORAGE_KEY, JSON.stringify({ vaultId, view }));
   } catch {
-    // Navigation restoration is best-effort when browser storage is unavailable.
   }
 }
 
@@ -306,7 +305,6 @@ function clearCurrentSessionView(vaultId?: string): void {
     }
     window.sessionStorage.removeItem(CURRENT_VIEW_SESSION_STORAGE_KEY);
   } catch {
-    // A locked vault does not depend on navigation cleanup succeeding.
   }
 }
 const NEW_GROUP_CUSTOMIZATION: VaultGroupCustomization = { name: "", icon: "folder", color: "rose" };
@@ -563,7 +561,6 @@ export default function VaultApp() {
     try {
       window.localStorage.setItem(SIDEBAR_WIDTH_STORAGE_KEY, String(nextWidth));
     } catch {
-      // Sidebar resizing still works when browser storage is unavailable.
     }
   };
 
@@ -790,8 +787,6 @@ export default function VaultApp() {
       throw new Error("A vault lock is still pending.");
     }
 
-    // A settled promise or flag may survive a development refresh. Opening is
-    // the normalization boundary, before an epoch and any live keys are owned.
     lockingRef.current = false;
     return beginSessionTransition("opening");
   }, [beginSessionTransition]);
@@ -819,8 +814,6 @@ export default function VaultApp() {
       throw new Error("A vault lock is still pending.");
     }
 
-    // The owning lock promise has settled. Normalize a stale development or
-    // interrupted-render flag before any ready session can be published.
     lockingRef.current = false;
   }, []);
 
@@ -1022,7 +1015,6 @@ export default function VaultApp() {
         await decryptVaultPayload<unknown>(localPayload, activeRuntime.vaultKey),
       );
     } catch {
-      // The server version remains available when a stale local record is unreadable.
     }
     if (generation !== sessionGenerationRef.current) return;
     const conflict: VaultConflict = {
@@ -1090,7 +1082,6 @@ export default function VaultApp() {
           await writeVaultOutbox(record);
           if (stagedSaveRef.current === staged) staged.durablyQueued = true;
         } catch {
-          // The server save can still succeed; a failure below explains the durability risk.
         }
 
         let result: SaveAttempt;
@@ -1133,7 +1124,6 @@ export default function VaultApp() {
               await writeVaultOutbox(conflictRecord);
               conflictDurablyQueued = true;
             } catch {
-              // The already-written encrypted record is retained when possible.
             }
             try {
               await publishConflict(
@@ -1185,7 +1175,6 @@ export default function VaultApp() {
           try {
             await clearVaultOutbox(record);
           } catch {
-            // Exact ciphertext reconciliation clears a stale record on the next unlock.
           }
         }
       }
@@ -1510,7 +1499,6 @@ export default function VaultApp() {
                 await decryptVaultPayload<unknown>(outbox.payload, nextRuntime.vaultKey),
               );
             } catch {
-              // A foreign or damaged record can only be discarded explicitly.
             }
           }
           nextConflict = {
@@ -1599,7 +1587,6 @@ export default function VaultApp() {
         try {
           await logoutVault();
         } catch {
-          // The bounded request may fail, but no local key material is retained.
         }
       }
       throw error;
@@ -1766,7 +1753,6 @@ export default function VaultApp() {
       try {
         void navigator.clipboard.writeText("").catch(() => undefined);
       } catch {
-        // Clipboard cleanup remains best-effort after account deletion.
       }
     }
 
@@ -1909,7 +1895,6 @@ export default function VaultApp() {
         vaultId: header.vaultId,
       });
     } catch {
-      // Cross-tab cleanup is best-effort; this tab still clears itself below.
     }
     await localCleanup;
   }, [clearDeletedVaultSession]);
@@ -1936,16 +1921,12 @@ export default function VaultApp() {
       return pendingLock ?? Promise.resolve();
     }
 
-    // Ready is authoritative. Any promise/flag that survived outside a locking
-    // phase is stale and must not turn the visible Lock button into a no-op.
     lockPromiseRef.current = null;
     lockingRef.current = false;
     const lockEpoch = beginSessionTransition("locking");
     lockingRef.current = true;
     conflictPendingRef.current = false;
     const resumeSaveAtLock = resumeSavePromiseRef.current;
-    // The cleanup attempts to remove the sessionStorage capability before its
-    // first await; the result is verified before the locked screen is finalized.
     const resumeClearTask = clearVaultResumeSession().then(
       () => true,
       () => false,
@@ -1972,7 +1953,6 @@ export default function VaultApp() {
       try {
         void navigator.clipboard.writeText("").catch(() => undefined);
       } catch {
-        // Clipboard access is best-effort while locking.
       }
     }
     setSetupLink("");
@@ -2022,7 +2002,6 @@ export default function VaultApp() {
       try {
         await stagePendingVaults();
       } catch {
-        // Local locking still wins; an existing encrypted outbox is left untouched.
       }
       if (!ownsLockTransition()) return;
 
@@ -2111,7 +2090,6 @@ export default function VaultApp() {
         try {
           await logoutVault();
         } catch {
-          // Local key material is cleared even if the bounded logout request fails.
         }
       }
       if (!ownsLockTransition()) return;
@@ -2247,7 +2225,6 @@ export default function VaultApp() {
             vaultId: header.vaultId,
           });
         } catch {
-          // Other tabs will still be rejected after their server session expires.
         }
         throw new Error("The password changed, but this vault session closed. Sign in with the new password.");
       }
@@ -2264,7 +2241,6 @@ export default function VaultApp() {
           vaultId: header.vaultId,
         });
       } catch {
-        // Cross-tab locking is best-effort; other server sessions are revoked.
       }
 
       const rotatedSessionIsCurrent = () => (
@@ -2908,8 +2884,6 @@ export default function VaultApp() {
       );
       hiddenLockArmedRef.current = transition.armed;
       if (!document.hidden) {
-        // Becoming visible does not count as activity. Re-check the original
-        // deadline so time spent hidden contributes to inactivity.
         evaluateDeadline();
         return;
       }
@@ -2920,9 +2894,6 @@ export default function VaultApp() {
       evaluateDeadline();
     };
 
-    // Do not treat an unlock that happens while browser tooling temporarily
-    // marks the document hidden as a user-requested hidden-tab lock. The rule
-    // arms after this session has actually been visible once.
     evaluateDeadline();
     window.addEventListener("pointerdown", recordActivity, { passive: true });
     window.addEventListener("pointermove", recordActivity, { passive: true });
@@ -4269,7 +4240,6 @@ export default function VaultApp() {
         try {
           if (await navigator.clipboard.readText() === code) await navigator.clipboard.writeText("");
         } catch {
-          // Clipboard cleanup is best-effort when the vault locks during a write.
         }
         return;
       }
@@ -4280,7 +4250,6 @@ export default function VaultApp() {
           try {
             if (await navigator.clipboard.readText() === code) await navigator.clipboard.writeText("");
           } catch {
-            // Clipboard clearing is best-effort and may be blocked by browser permissions.
           } finally {
             clipboardClearTimersRef.current.delete(clipboardTimeout);
           }
@@ -4818,7 +4787,6 @@ export default function VaultApp() {
           try {
             window.localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, String(nextCollapsed));
           } catch {
-            // Toggling still works when browser storage is unavailable.
           }
         }}
         aria-controls="primary-sidebar"

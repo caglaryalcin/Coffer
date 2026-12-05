@@ -375,10 +375,6 @@ export async function setupVault(input: {
   return { revision: body.revision };
 }
 
-/**
- * Fresh sign-in includes the email identifier. Session resume omits it and
- * relies on the valid same-origin HttpOnly cookie to select the account.
- */
 export async function loginVault(
   authProof: string,
   identifier?: string,

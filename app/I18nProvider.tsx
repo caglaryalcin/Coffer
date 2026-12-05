@@ -56,7 +56,6 @@ function writeStoredLanguage(language: CofferLanguage) {
   try {
     window.localStorage.setItem(COFFER_LANGUAGE_STORAGE_KEY, language);
   } catch {
-    // Language switching still works for the current session.
   }
 }
 

@@ -171,7 +171,6 @@ function transactionComplete(transaction: IDBTransaction): Promise<void> {
       try {
         transaction.abort();
       } catch {
-        // A transaction that completed at the timeout boundary cannot be aborted.
       }
       reject(new VaultOutboxError("IndexedDB transaction timed out."));
     }, OUTBOX_OPERATION_TIMEOUT_MS);

@@ -58,7 +58,6 @@ export default function SidebarFooter() {
           url: `${RELEASE_PAGE_PREFIX}v${latestVersion}`,
         });
       } catch {
-        // Keep a previously verified update visible if a later refresh fails.
       } finally {
         if (requestController === controller) requestController = null;
       }

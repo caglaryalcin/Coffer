@@ -1,7 +1,6 @@
 import { MAX_HOTP_COUNTER, validateHotpCounter } from "./totp";
 import type { VaultAccount } from "./vault-model";
 
-/** Advance only the exact counter the user saw; never consume a newer token. */
 export function advanceHotpAccount(account: VaultAccount, expectedCounter: number): VaultAccount {
   if (account.otpType !== "hotp") throw new Error("Only HOTP accounts have a counter.");
   const counter = validateHotpCounter(account.counter);

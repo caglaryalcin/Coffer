@@ -6,7 +6,6 @@ import { join } from "node:path";
 import { build } from "esbuild";
 import jsQR from "jsqr";
 
-// Bundle the actual TS helpers in memory so tests need no additional runtime.
 const result = await build({
   stdin: {
     contents: `

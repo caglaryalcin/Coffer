@@ -51,11 +51,8 @@ export type CofferAccount = {
   otpType?: OtpType;
   counter?: number;
   period?: number;
-  /** A bundled local brand id. Missing keeps legacy backups backward compatible. */
   iconBrand?: string | null;
-  /** A normalized local PNG. Missing and explicit null intentionally remain distinct. */
   iconDataUrl?: string | null;
-  /** HTTP(S) website URLs. Missing keeps older backups backward compatible. */
   urls?: string[];
 };
 
@@ -492,17 +489,14 @@ function serializePlainEnvelope(envelope: PlainBackupEnvelope, pretty: boolean):
   return serialized;
 }
 
-/** Creates a human-readable, unencrypted Coffer JSON backup. */
 export function createPlainBackup(accounts: readonly CofferAccount[]): string {
   return serializePlainEnvelope(buildPlainEnvelope(accounts), true);
 }
 
-/** Parses and strictly validates an unencrypted Coffer JSON backup. */
 export function parsePlainBackup(input: BackupInput): CofferAccount[] {
   return validatePlainEnvelope(parseJson(input, MAX_BACKUP_PLAINTEXT_BYTES)).accounts;
 }
 
-/** Creates a password-encrypted, self-describing Coffer JSON backup. */
 export async function createEncryptedBackup(
   accounts: readonly CofferAccount[],
   password: string,
@@ -550,7 +544,6 @@ export async function createEncryptedBackup(
   return serialized;
 }
 
-/** Decrypts, parses, and strictly validates a password-protected Coffer backup. */
 export async function decryptBackup(input: BackupInput, password: string): Promise<CofferAccount[]> {
   const envelope = validateEncryptedEnvelope(parseJson(input, MAX_BACKUP_FILE_BYTES));
   const passwordBytes = validatePassword(password);

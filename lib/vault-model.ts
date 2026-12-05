@@ -97,7 +97,6 @@ export type VaultAccount = {
   id: string;
   service: string;
   identity: string;
-  /** HTTP(S) websites used by browser clients to match this account. */
   urls: string[];
   secret: string;
   group: string;
@@ -111,16 +110,13 @@ export type VaultAccount = {
   counter: number;
   period: number;
   archived: boolean;
-  /** A local bundled brand id. Null keeps automatic service-name detection. */
   iconBrand: string | null;
-  /** A normalized local PNG stored only inside the encrypted payload. */
   iconDataUrl: string | null;
 };
 
 export type VaultProfile = {
   name: string;
   email: string;
-  /** A validated image data URL stored only inside the encrypted payload. */
   avatarDataUrl: string | null;
 };
 
@@ -486,8 +482,6 @@ function parseSettings(value: unknown, version: SupportedVaultPayloadVersion): V
     : { kind: "all" } as const;
   return {
     autoLockMinutes: autoLockMinutes as number,
-    // Version 1 enabled this by default, which made tab switches look like
-    // premature inactivity locks. Migrate it to an explicit opt-in.
     lockWhenHidden: version === LEGACY_VAULT_PAYLOAD_VERSION ? false : value.lockWhenHidden,
     clearClipboard: value.clearClipboard,
     theme,

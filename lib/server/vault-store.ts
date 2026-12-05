@@ -246,7 +246,6 @@ export class VaultStoreError extends Error {
 
 export class VaultStore {
   readonly dataDir: string;
-  /** Unclaimed single-user vault retained for migration compatibility. */
   readonly vaultPath: string;
   readonly usersDir: string;
   readonly legacyBackupPath: string;
@@ -1796,7 +1795,6 @@ async function syncDirectoryBestEffort(dataDir: string): Promise<void> {
     handle = await open(dataDir, fsConstants.O_RDONLY);
     await handle.sync();
   } catch {
-    // Some platforms do not support syncing a directory handle.
   } finally {
     await handle?.close().catch(() => undefined);
   }

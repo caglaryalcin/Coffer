@@ -11,18 +11,14 @@ import {
 
 declare const serviceBrandIdMarker: unique symbol;
 
-/** An id that has been checked against Coffer's generated local brand catalog. */
 export type ServiceBrandId = string & { readonly [serviceBrandIdMarker]: true };
-/** Backward-compatible name for account-editor integrations. */
 export type ServiceBrand = ServiceBrandId;
 
 export type ServiceLogoProps = {
   color: VaultColor;
   fallback: string;
   service: string;
-  /** A validated raster data URL stored inside the encrypted vault. */
   iconDataUrl?: string | null;
-  /** Omit or pass null to resolve the logo automatically from `service`. */
   brandId?: ServiceBrandId | null;
 };
 
@@ -149,7 +145,6 @@ function isSelfhstBrandId(value: unknown): value is ServiceBrandId {
   return selfhstBrandById(value) !== null;
 }
 
-/** All integrated third-party variants, expanded only when a logo picker opens. */
 export function selfhstServiceBrandOptions(): readonly ServiceBrandOption[] {
   if (cachedSelfhstBrandOptions) return cachedSelfhstBrandOptions;
   const options: ServiceBrandOption[] = [];
@@ -173,7 +168,6 @@ export function selfhstServiceBrandOptions(): readonly ServiceBrandOption[] {
   return cachedSelfhstBrandOptions;
 }
 
-/** A local rendering choice that keeps the account's colored initials tile. */
 export const COFFER_INITIALS_BRAND_ID = asServiceBrandId("coffer-initials");
 
 const brandCatalog = new Map<string, CatalogBrand>();
@@ -339,7 +333,6 @@ function domainCandidates(value: string): {
         domains.push(parsed.hostname);
       }
     } catch {
-      // A malformed URL stays domain-like, so it cannot fall through to a name match.
     }
   }
 
@@ -459,7 +452,6 @@ export default function ServiceLogo({
   if (localIconDataUrl) {
     return (
       <div className="service-logo custom-logo" data-custom-logo="true" data-i18n-ignore aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element -- encrypted data URLs cannot use the image optimizer */}
         <img src={localIconDataUrl} alt="" />
       </div>
     );

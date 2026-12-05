@@ -23,14 +23,10 @@ yarn-error.log*
 .DS_Store
 *.pem
 
-# Repository-only branding exports and source artwork
 /assets/
 
-# Repository-only screenshots used by README
 /screenshots/
 
-# Media files are excluded from the Docker build context by default.
-# Runtime assets under public/ are explicitly restored below.
 **/*.png
 **/*.jpg
 **/*.jpeg
@@ -50,5 +46,4 @@ yarn-error.log*
 !public/
 !public/**
 
-# Canonical sources used by the service-brand generator during prebuild.
 !scripts/brand-assets/*.svg

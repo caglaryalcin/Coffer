@@ -2,7 +2,6 @@ import qrcode from "qrcode-generator";
 import { createOtpAuthUri, parseOtpAuthUri, type ParsedOtpAuth } from "./totp";
 
 export function createAccountQr(account: ParsedOtpAuth) {
-  // Validate all edited settings before exposing an importable credential.
   const uri = createOtpAuthUri(account);
   parseOtpAuthUri(uri);
   const qr = qrcode(0, "M");

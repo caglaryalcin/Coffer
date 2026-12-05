@@ -172,7 +172,6 @@ export function totpUriFromValues(values: readonly (string | undefined)[]): stri
         return value;
       }
     } catch {
-      // Non-URL QR payloads are intentionally ignored.
     }
   }
   return null;
@@ -265,7 +264,6 @@ async function loadImage(file: File): Promise<LoadedImage> {
         close: () => bitmap.close(),
       };
     } catch {
-      // Older browsers sometimes expose createImageBitmap without supporting every image format.
     }
   }
   return loadImageElement(file);
