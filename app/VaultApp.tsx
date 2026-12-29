@@ -46,6 +46,7 @@ import ServiceLogo, { COFFER_INITIALS_BRAND_ID, isServiceBrandId, selfhstService
 import SidebarFooter from "./SidebarFooter";
 import SettingsCenter, { type UserProfile, type UserProfilePatch } from "./SettingsCenter";
 import SignInScreen from "./SignInScreen";
+import { signInErrorMessage } from "./sign-in-error";
 import ThemeToggle from "./ThemeToggle";
 import TransferCenter, { type ImportDecision } from "./TransferCenter";
 import VaultConflictPanel from "./VaultConflictPanel";
@@ -1634,18 +1635,7 @@ export default function VaultApp() {
         );
         if (closedTransition) sessionTransitionRef.current = closedTransition;
       }
-      const message = error instanceof VaultApiError && error.code === "rate_limited"
-        ? error.message
-        : error instanceof VaultApiError && [
-            "legacy_claim_failed",
-            "legacy_unavailable",
-            "already_configured",
-            "unauthorized",
-            "corrupt_store",
-          ].includes(error.code)
-          ? "The existing encrypted vault could not be assigned to this account. No data was moved."
-          : "The email or password is incorrect, or the encrypted vault could not be opened.";
-      if (attemptStillCurrent) setAuthError(message);
+      if (attemptStillCurrent) setAuthError(signInErrorMessage(error));
       throw error;
     } finally {
       setAuthBusy(false);

@@ -305,6 +305,9 @@ const editorBundle = await build({
       import VaultConflictPanel from './app/VaultConflictPanel';
       export { GROUP_ICON_OPTIONS } from './app/GroupCustomizationDialog';
       import { I18nProvider } from './app/I18nProvider';
+      export { translateText } from './app/I18nProvider';
+      export { signInErrorMessage } from './app/sign-in-error';
+      export { VaultApiError } from './lib/vault-api';
       import { createElement } from 'react';
       import { renderToStaticMarkup } from 'react-dom/server';
       export function renderEditor(props) {
@@ -336,6 +339,22 @@ const editorModule = { exports: {} };
 new Function("require", "module", "exports", editorBundle.outputFiles[0].text)(
   createRequire(import.meta.url), editorModule, editorModule.exports,
 );
+const { signInErrorMessage, translateText, VaultApiError } = editorModule.exports;
+const originWarning = signInErrorMessage(new VaultApiError("A same-origin request is required.", "invalid_origin", 403));
+assert.match(originWarning, /HTTPS and reverse proxy/u);
+assert.doesNotMatch(originWarning, /incorrect/iu);
+for (const language of ["tr", "de", "bg"]) {
+  const localized = translateText(language, originWarning);
+  assert.notEqual(localized, originWarning);
+  assert.match(localized, /HTTPS/u);
+}
+const credentialsWarning = signInErrorMessage(new VaultApiError("Invalid credentials.", "invalid_credentials", 401));
+assert.match(credentialsWarning, /email or password is incorrect/u);
+assert.equal(signInErrorMessage(new Error("Failed to open vault")), credentialsWarning);
+assert.notEqual(signInErrorMessage(new VaultApiError("Forbidden", "request_failed", 403)), originWarning);
+assert.equal(signInErrorMessage(new VaultApiError("Try again later.", "rate_limited", 429)), "Try again later.");
+console.log("PASS: sign-in distinguishes origin errors from credential failures and other HTTP errors in all supported languages");
+
 const groupIcons = editorModule.exports.GROUP_ICON_OPTIONS;
 assert.equal(groupIcons.length, 40);
 assert.equal(new Set(groupIcons.map((option) => option.value)).size, groupIcons.length);

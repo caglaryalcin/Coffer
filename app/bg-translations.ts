@@ -139,6 +139,7 @@ export const bg: Record<string, string> = {
   "Coffer could not remove the profile photo. Please try again.": "Coffer не успя да премахне профилната снимка. Опитайте отново.",
   "Coffer could not save the profile photo. Please try again.": "Coffer не успя да запази профилната снимка. Опитайте отново.",
   "Coffer could not sign you in. Check your details and try again.": "Coffer не успя да ви впише. Проверете данните си и опитайте отново.",
+  "Coffer blocked sign-in because the site address did not match the expected address. Check HTTPS and reverse proxy settings. You do not need to reset your password.": "Coffer блокира входа, защото адресът на сайта не съвпада с очаквания адрес. Проверете настройките за HTTPS и обратния прокси сървър. Няма нужда да нулирате паролата си.",
   "Coffer could not update account creation. Please try again.": "Coffer не успя да промени настройката за създаване на акаунти. Опитайте отново.",
   "Coffer could not update your profile. Please try again.": "Coffer не успя да обнови профила ви. Опитайте отново.",
   "Coffer is a multi-user, self-hosted authenticator vault for encrypted TOTP and HOTP accounts, QR imports, local service logos, groups, and portable backups.": "Coffer е хранилище за удостоверяване за множество потребители на собствен сървър с криптирани TOTP и HOTP акаунти, импортиране чрез QR, локални лога на услуги, групи и преносими резервни копия.",
